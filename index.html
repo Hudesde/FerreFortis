@@ -1,0 +1,2187 @@
+<!DOCTYPE html>
+<html lang="es-MX" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ferro Fortis | Mobiliario y Cocinas en Acero Inoxidable 304 a Medida — Oaxaca</title>
+  <meta
+    name="description"
+    content="Fabricación a medida de cocinas industriales, barras, tarjas, campanas y carritos en acero inoxidable grado alimenticio 304. Taller en Oaxaca con envíos a todo México."
+  />
+
+  <!-- Preconnect for fonts and imagery -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+
+  <!-- Typography: Plus Jakarta Sans (Display), Inter (Body), JetBrains Mono (Specs) -->
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            carbon: {
+              950: '#090E1A',
+              900: '#0F172A',
+              850: '#111827',
+              800: '#1E293B',
+            },
+            steel: {
+              300: '#CBD5E1',
+              400: '#94A3B8',
+              500: '#64748B',
+            },
+            flame: {
+              400: '#FB923C',
+              500: '#F97316',
+              600: '#EA580C',
+              700: '#C2410C',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --header-offset: 5rem;
+    }
+
+    html {
+      scroll-padding-top: var(--header-offset);
+      background-color: #0F172A;
+      color: #F8FAFC;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto !important;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Accessible visually-hidden utility (allows skip links to appear on focus) */
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      inset-block-start: 0.75rem;
+      inset-inline-start: 0.75rem;
+      z-index: 100;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.5rem;
+      background-color: #EA580C;
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    }
+
+    /* High-contrast keyboard focus rings */
+    :where(a:any-link, button, input, select, textarea, [tabindex="-1"]):focus-visible {
+      outline: 3px solid #F97316;
+      outline-offset: 2px;
+    }
+
+    /* Subtle industrial grid and brushed stainless sheen */
+    .bg-industrial-grid {
+      background-image:
+        linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    .steel-divider {
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(148, 163, 184, 0.35) 20%,
+        rgba(226, 232, 240, 0.55) 50%,
+        rgba(148, 163, 184, 0.35) 80%,
+        transparent 100%
+      );
+    }
+
+    /* =====================================================================
+       Responsive Sticky Navbar (Single Semantic Nav + Native Popover API)
+       ===================================================================== */
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-header.is-measuring,
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    .site-header .menu-button {
+      anchor-name: --menu-button;
+    }
+
+    /* Fallback hiding before popover polyfill loads on older browsers */
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .site-header:not(.is-wide) .site-menu {
+      position: fixed;
+      inset: auto;
+      /* Fallback offset for browsers without CSS Anchor Positioning */
+      inset-block-start: 4.75rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(88dvw, 22rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin: 0;
+      margin-block-start: 0.5rem;
+      padding: 0.75rem;
+      border-radius: 0.875rem;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      background-color: #111827;
+      color: #F8FAFC;
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.55);
+      overflow: auto;
+      opacity: 0;
+      translate: 0 -6px;
+      transition:
+        opacity 180ms ease,
+        translate 180ms ease,
+        display 180ms,
+        overlay 180ms;
+      transition-behavior: allow-discrete;
+    }
+
+    .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      opacity: 1;
+      translate: 0 0;
+    }
+
+    @starting-style {
+      .site-header:not(.is-wide) .site-menu:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        translate: 0 -6px;
+      }
+    }
+
+    .site-header:not(.is-wide) .site-menu::backdrop {
+      background-color: rgba(9, 14, 26, 0.55);
+      backdrop-filter: blur(2px);
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 0.25rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+      opacity: 1;
+      translate: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header:not(.is-wide) .nav-cta-item {
+      margin-block-start: 0.5rem;
+      padding-block-start: 0.5rem;
+      border-top: 1px solid rgba(30, 41, 59, 0.9);
+    }
+
+    .site-header.is-wide .nav-cta-item {
+      margin-inline-start: 0.5rem;
+    }
+
+    /* Active nav link indicator (non-color underline cue + high-contrast text) */
+    .nav-link {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      min-block-size: 44px;
+      padding-inline: 0.75rem;
+      border-radius: 0.5rem;
+      color: #CBD5E1;
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: color 150ms ease, background-color 150ms ease;
+    }
+
+    .nav-link:hover {
+      color: #FFFFFF;
+      background-color: rgba(148, 163, 184, 0.12);
+    }
+
+    .nav-link[aria-current="location"] {
+      color: #FFFFFF;
+      font-weight: 600;
+      background-color: rgba(249, 115, 22, 0.14);
+    }
+
+    .nav-link[aria-current="location"]::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.75rem;
+      inset-block-end: 0.35rem;
+      block-size: 2px;
+      border-radius: 9999px;
+      background-color: #F97316;
+    }
+
+    /* =====================================================================
+       Form Validation After Interaction (:user-invalid + fallback)
+       ===================================================================== */
+    .quote-input {
+      font: inherit;
+      font-size: max(1rem, 1em);
+      min-block-size: 48px;
+      width: 100%;
+      border-radius: 0.625rem;
+      border: 1.5px solid #94A3B8;
+      background-color: #FFFFFF;
+      color: #0F172A;
+      padding: 0.6875rem 0.875rem;
+      transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    }
+
+    .quote-input:hover {
+      border-color: #475569;
+    }
+
+    .quote-input:focus {
+      border-color: #EA580C;
+      box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.16);
+      outline: none;
+    }
+
+    .quote-input:focus-visible {
+      outline: 3px solid #EA580C;
+      outline-offset: 2px;
+    }
+
+    .error-msg {
+      display: none;
+      margin-block-start: 0.375rem;
+      color: #B91C1C;
+      font-size: 0.875rem;
+      font-weight: 500;
+      line-height: 1.35;
+    }
+
+    .quote-input:is(:user-invalid, .user-invalid-fallback) {
+      border-color: #DC2626;
+      background-color: #FEF2F2;
+    }
+
+    .quote-input:is(:user-invalid, .user-invalid-fallback) + .error-msg {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.375rem;
+    }
+
+    .quote-input:is(:user-valid, .user-valid-fallback) {
+      border-color: #15803D;
+    }
+
+    /* Custom radio cards for Uso / Negocio */
+    .usage-radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      min-block-size: 48px;
+      padding: 0.625rem 0.875rem;
+      border-radius: 0.625rem;
+      border: 1.5px solid #CBD5E1;
+      background-color: #FFFFFF;
+      color: #1E293B;
+      font-size: 0.9375rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .usage-radio-label:hover {
+      border-color: #64748B;
+      background-color: #F8FAFC;
+    }
+
+    .usage-radio-input {
+      accent-color: #EA580C;
+      inline-size: 1.125rem;
+      block-size: 1.125rem;
+      flex-shrink: 0;
+    }
+
+    .usage-radio-label:has(.usage-radio-input:checked) {
+      border-color: #EA580C;
+      background-color: #FFF7ED;
+      color: #0F172A;
+      font-weight: 600;
+      box-shadow: 0 0 0 1px #EA580C;
+    }
+
+    /* Post-scroll highlight feedback on quote card */
+    @keyframes quoteFlash {
+      0% {
+        box-shadow: 0 0 0 0 rgba(234, 88, 12, 0.55), 0 20px 45px rgba(15, 23, 42, 0.12);
+      }
+      50% {
+        box-shadow: 0 0 0 6px rgba(234, 88, 12, 0.25), 0 24px 50px rgba(234, 88, 12, 0.18);
+      }
+      100% {
+        box-shadow: 0 0 0 0 rgba(234, 88, 12, 0), 0 20px 45px rgba(15, 23, 42, 0.12);
+      }
+    }
+
+    .quote-highlight {
+      animation: quoteFlash 1.2s ease-out;
+      border-color: #EA580C !important;
+    }
+
+    /* Forced Colors Mode support */
+    @media (forced-colors: active) {
+      .nav-link[aria-current="location"]::after {
+        background-color: Highlight;
+      }
+      .usage-radio-label:has(.usage-radio-input:checked) {
+        border: 2px solid Highlight;
+      }
+    }
+  </style>
+</head>
+<body class="bg-carbon-900 text-slate-100 font-sans antialiased selection:bg-flame-500 selection:text-white">
+  <!-- Skip Link -->
+  <a href="#contenido-principal" class="skip-link visually-hidden">
+    Saltar al contenido principal
+  </a>
+
+  <!-- Centralized Polite ARIA Live Region for filter counts, quote prefill & validation -->
+  <div id="sr-announcer" aria-live="polite" aria-atomic="true" class="visually-hidden"></div>
+
+  <!-- =======================================================================
+       1. NAVBAR STICKY
+       ======================================================================= -->
+  <header
+    id="site-header"
+    class="site-header sticky top-0 z-50 border-b border-slate-800/90 bg-carbon-900/95 backdrop-blur-md"
+  >
+    <div class="header-inner mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+      <!-- Brand Typographic Logo -->
+      <a href="#inicio" class="group flex items-center gap-3 rounded-lg py-1">
+        <span
+          class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-gradient-to-br from-slate-800 to-slate-900 text-flame-500 shadow-inner transition group-hover:border-flame-500/60"
+          aria-hidden="true"
+        >
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square">
+            <path d="M4 5h16M4 12h11M4 5v14M15 12v7" />
+          </svg>
+        </span>
+        <span class="flex flex-col leading-none">
+          <span class="font-display text-lg font-extrabold tracking-wider text-white sm:text-xl">
+            FERRO <span class="text-flame-500">FORTIS</span>
+          </span>
+          <span class="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-steel-400">
+            Acero Inoxidable a Medida
+          </span>
+        </span>
+      </a>
+
+      <!-- Single Semantic Navigation (Popover on narrow, Inline on wide) -->
+      <nav class="site-nav flex items-center gap-2 sm:gap-3" aria-label="Principal">
+        <button
+          id="menu-button"
+          class="menu-button inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-700 bg-slate-800/80 px-3.5 py-2 text-sm font-semibold text-slate-100 transition hover:border-slate-500 hover:bg-slate-800"
+          type="button"
+          popovertarget="site-menu"
+          popovertargetaction="toggle"
+          aria-controls="site-menu"
+        >
+          <svg class="h-5 w-5 text-steel-300" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <span>Menú</span>
+        </button>
+
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#inicio" class="nav-link w-full" aria-current="location">Inicio</a></li>
+          <li><a href="#catalogo" class="nav-link w-full">Catálogo</a></li>
+          <li><a href="#calidad-304" class="nav-link w-full">Calidad 304</a></li>
+          <li><a href="#cotizador" class="nav-link w-full">Cotizador</a></li>
+          <li><a href="#ubicaciones" class="nav-link w-full">Ubicaciones</a></li>
+          <li class="nav-cta-item">
+            <a
+              href="https://wa.me/529516142751?text=Hola%20Ferro%20Fortis%2C%20me%20interesa%20cotizar%20un%20proyecto%20en%20acero%20inoxidable%20304."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-lg bg-flame-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-flame-500 active:scale-[0.99]"
+            >
+              <svg class="h-4 w-4 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+              </svg>
+              <span>WhatsApp Directo</span>
+            </a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================================
+         2. HERO SECTION (PORTADA)
+         ===================================================================== -->
+    <section
+      id="inicio"
+      class="relative overflow-hidden bg-carbon-900 bg-industrial-grid pt-12 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28"
+    >
+      <!-- Subtle industrial radial glow -->
+      <div
+        class="pointer-events-none absolute -top-24 left-1/2 h-[34rem] w-[60rem] -translate-x-1/2 rounded-full bg-flame-600/10 blur-3xl"
+        aria-hidden="true"
+      ></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Copy Column -->
+          <div class="lg:col-span-7">
+            <div class="mb-5 inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-slate-800/70 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-wider text-steel-300">
+              <span class="h-2 w-2 rounded-full bg-flame-500" aria-hidden="true"></span>
+              <span>Manufactura Industrial Mexicana · Oaxaca, Oax.</span>
+            </div>
+
+            <h1
+              id="contenido-principal"
+              tabindex="-1"
+              class="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-white sm:text-4xl lg:text-[3.1rem]"
+            >
+              Equipamiento y Mobiliario en
+              <span class="bg-gradient-to-r from-white via-slate-200 to-steel-400 bg-clip-text text-transparent">
+                Acero Inoxidable
+              </span>
+              Fabricado a la Medida de tu Negocio
+            </h1>
+
+            <p class="mt-5 max-w-2xl text-base leading-relaxed text-slate-300 sm:text-lg">
+              Diseño, fabricación e instalación de cocinas industriales, barras, tarjas y unidades móviles en acero tipo 304. Envíos desde Oaxaca a todo México.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="mt-8 flex flex-col gap-3.5 sm:flex-row sm:flex-wrap sm:items-center">
+              <a
+                href="#catalogo"
+                class="inline-flex min-h-[50px] items-center justify-center gap-2 rounded-xl border border-slate-600 bg-slate-800/80 px-6 py-3 text-sm font-semibold text-white transition hover:border-steel-400 hover:bg-slate-800 sm:text-base"
+              >
+                <span>Ver Catálogo</span>
+                <svg class="h-4 w-4 text-steel-300" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 5v14M5 12l7 7 7-7" />
+                </svg>
+              </a>
+
+              <a
+                href="https://wa.me/529516142751?text=Hola%20Ferro%20Fortis%2C%20quisiera%20cotizar%20equipamiento%20en%20acero%20inoxidable%20304%20para%20mi%20negocio."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-xl bg-flame-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-flame-600/25 transition hover:bg-flame-500 active:scale-[0.99] sm:text-base"
+              >
+                <svg class="h-5 w-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                </svg>
+                <span>Cotizar Proyecto por WhatsApp</span>
+              </a>
+            </div>
+
+            <!-- Trust Badges -->
+            <ul role="list" class="mt-9 grid gap-3 border-t border-slate-800 pt-7 sm:grid-cols-3">
+              <li class="flex items-center gap-2.5 rounded-lg border border-slate-800/90 bg-slate-900/70 px-3.5 py-2.5">
+                <svg class="h-5 w-5 shrink-0 text-flame-500" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+                <span class="text-xs font-semibold text-slate-200 sm:text-[0.8125rem]">
+                  Acero Grado Alimenticio 304
+                </span>
+              </li>
+              <li class="flex items-center gap-2.5 rounded-lg border border-slate-800/90 bg-slate-900/70 px-3.5 py-2.5">
+                <svg class="h-5 w-5 shrink-0 text-flame-500" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.4 2.4 0 0 1 0-3.4l2.6-2.6a2.4 2.4 0 0 1 3.4 0Z" />
+                  <path d="m14.5 12.5 2-2M11.5 9.5l2-2M8.5 6.5l2-2M17.5 15.5l2-2" />
+                </svg>
+                <span class="text-xs font-semibold text-slate-200 sm:text-[0.8125rem]">
+                  Fabricación 100% a Medida
+                </span>
+              </li>
+              <li class="flex items-center gap-2.5 rounded-lg border border-slate-800/90 bg-slate-900/70 px-3.5 py-2.5">
+                <svg class="h-5 w-5 shrink-0 text-flame-500" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+                <span class="text-xs font-semibold text-slate-200 sm:text-[0.8125rem]">
+                  Envíos Nacionales
+                </span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Right Visual Frame (LCP Image with fetchpriority="high") -->
+          <div class="lg:col-span-5">
+            <div class="relative overflow-hidden rounded-2xl border border-slate-700/80 bg-carbon-850 shadow-2xl shadow-black/50">
+              <img
+                src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1400&q=85"
+                alt="Cocina industrial equipada con estaciones y superficies de acero inoxidable grado alimenticio 304"
+                width="1400"
+                height="933"
+                fetchpriority="high"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover object-center sm:aspect-[16/11] lg:aspect-[4/4.6]"
+              />
+              <div
+                class="pointer-events-none absolute inset-0 bg-gradient-to-t from-carbon-950/90 via-carbon-900/25 to-transparent"
+                aria-hidden="true"
+              ></div>
+
+              <!-- Spec Stamp Overlay -->
+              <div class="absolute inset-x-4 bottom-4 rounded-xl border border-slate-700/90 bg-carbon-900/90 p-4 backdrop-blur-md">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-mono text-xs font-semibold uppercase tracking-wider text-flame-400">
+                    ESPECIFICACIÓN INDUSTRIAL
+                  </span>
+                  <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-[0.7rem] font-semibold text-steel-300">
+                    AISI 304 · TIG
+                  </span>
+                </div>
+                <p class="mt-1.5 text-sm font-semibold text-white">
+                  Calibres 12, 14 y 16 · Soldadura sanitaria pulida
+                </p>
+                <p class="mt-0.5 text-xs text-steel-400">
+                  Equipamiento para restaurantes, hoteles, bares, comisariatos y food trucks.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="steel-divider absolute inset-x-0 bottom-0 h-px" aria-hidden="true"></div>
+    </section>
+
+    <!-- =====================================================================
+         3. CATÁLOGO INTERACTIVO CON FILTROS (LIGHT CONTRAST SECTION)
+         ===================================================================== -->
+    <section id="catalogo" class="bg-slate-50 py-16 text-slate-900 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div class="max-w-2xl">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-flame-600">
+              Línea de Manufactura
+            </p>
+            <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl">
+              Catálogo de Equipos y Mobiliario
+            </h2>
+            <p class="mt-3 text-base text-slate-600">
+              Cada pieza se fabrica sobre plano y medidas reales de tu local. Selecciona un modelo para precargar tu cotización al instante.
+            </p>
+          </div>
+
+          <!-- Results counter -->
+          <p id="catalog-count" class="font-mono text-xs font-semibold uppercase tracking-wider text-slate-500">
+            Mostrando 8 de 8 equipos
+          </p>
+        </div>
+
+        <!-- Category Filter Bar -->
+        <div
+          class="mt-8 flex flex-wrap items-center gap-2.5 border-y border-slate-200 py-4"
+          role="group"
+          aria-label="Filtrar catálogo por categoría"
+        >
+          <button
+            type="button"
+            data-filter="Todos"
+            aria-pressed="true"
+            class="filter-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-carbon-900 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-slate-800"
+          >
+            <span>Todos</span>
+            <span class="rounded bg-white/15 px-1.5 py-0.5 font-mono text-xs">8</span>
+          </button>
+          <button
+            type="button"
+            data-filter="Cocción"
+            aria-pressed="false"
+            class="filter-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
+          >
+            <span>Cocción</span>
+            <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600">3</span>
+          </button>
+          <button
+            type="button"
+            data-filter="Mobiliario y Barras"
+            aria-pressed="false"
+            class="filter-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
+          >
+            <span>Mobiliario y Barras</span>
+            <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600">3</span>
+          </button>
+          <button
+            type="button"
+            data-filter="Unidades Móviles"
+            aria-pressed="false"
+            class="filter-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
+          >
+            <span>Unidades Móviles</span>
+            <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600">1</span>
+          </button>
+          <button
+            type="button"
+            data-filter="Proyectos Especiales"
+            aria-pressed="false"
+            class="filter-btn inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-100"
+          >
+            <span>Proyectos Especiales</span>
+            <span class="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-xs text-slate-600">1</span>
+          </button>
+        </div>
+
+        <!-- Product Grid (rendered/managed cleanly with semantic list) -->
+        <ul
+          id="catalog-grid"
+          role="list"
+          class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <!-- 1. Estufa Maestra Industrial -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Cocción"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1556910103-1c02745aae4d?auto=format&fit=crop&w=900&q=80"
+                alt="Estufa Maestra Industrial en acero inoxidable con quemadores, plancha y horno"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Cocción
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                AISI 304
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Estufa Maestra Industrial
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                4 a 6 quemadores abiertos de hierro fundido, plancha de placa gruesa, gratinador y horno de alta recuperación.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Estufa Maestra Industrial"
+                data-quote-hint="Ej. 1.80m x 0.85m x 0.90m (6 quemadores + plancha + horno)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Estufa Maestra Industrial</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 2. Campana de Extracción con Filtros -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Cocción"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=900&q=80"
+                alt="Campana de extracción industrial en acero inoxidable 304 con filtros antigrasa"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Cocción
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                AISI 304
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Campana de Extracción con Filtros
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Fabricada en acero inoxidable 304 con filtros laberinto desmontables, canaleta y sistema colector antigrasa.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Campana de Extracción con Filtros"
+                data-quote-hint="Ej. 2.40m x 1.00m x 0.60m (mural o tipo isla)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Campana de Extracción con Filtros</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 3. Estufa Tipo Wok / Lineal -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Cocción"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=900&q=80"
+                alt="Estufa industrial tipo Wok y lineal de alta presión para restaurantes"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Cocción
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                ALTA PRESIÓN
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Estufa Tipo Wok / Lineal
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Quemadores de alta presión y respaldo con sistema de enfriamiento diseñadas para restaurantes de alto flujo.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Estufa Tipo Wok / Lineal"
+                data-quote-hint="Ej. 1.60m x 0.80m x 0.90m (2 o 3 posiciones Wok)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Estufa Tipo Wok / Lineal</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 4. Unidad Coctelera / Estación de Bar -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Mobiliario y Barras"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&w=900&q=80"
+                alt="Unidad coctelera y estación de bar profesional en acero inoxidable"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Mobiliario y Barras
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                AISLADA
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Unidad Coctelera / Estación de Bar
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Hielera térmicamente aislada con desagüe, speed rail frontal para botellas, porta-garnituras y tarja integrada.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Unidad Coctelera / Estación de Bar"
+                data-quote-hint="Ej. 1.50m x 0.65m x 0.90m (hielera + speed rail + tarja)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Unidad Coctelera / Estación de Bar</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 5. Tarja Industrial Doble con Escurridor -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Mobiliario y Barras"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=900&q=80"
+                alt="Tarja industrial doble en acero inoxidable calibre 14/16 con escurridor"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Mobiliario y Barras
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                CAL. 14/16
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Tarja Industrial Doble con Escurridor
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Fabricada en calibre 14/16 con respaldo sanitario antiderrames, esquinas sanitarias y patas con regatones niveladores.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Tarja Industrial Doble con Escurridor"
+                data-quote-hint="Ej. 1.80m x 0.70m x 0.90m (doble tina + escurridor derecho)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Tarja Industrial Doble con Escurridor</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 6. Mesa de Trabajo y Gabinete -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Mobiliario y Barras"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?auto=format&fit=crop&w=900&q=80"
+                alt="Mesa de trabajo y gabinete de preparación en acero inoxidable con entrepaños"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Mobiliario y Barras
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                USO RUDO
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Mesa de Trabajo y Gabinete
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Cubierta reforzada con omegas estructurales, entrepaños para carga pesada y opción de puertas corredizas o cajones.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Mesa de Trabajo y Gabinete"
+                data-quote-hint="Ej. 1.50m x 0.70m x 0.90m (con entrepaño y respaldo)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Mesa de Trabajo y Gabinete</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 7. Carrito Taquero / Food Cart -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Unidades Móviles"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1565123409695-7b5ef63a2efb?auto=format&fit=crop&w=900&q=80"
+                alt="Carrito taquero y unidad móvil de comida equipada en acero inoxidable"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Unidades Móviles
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                MÓVIL
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Carrito Taquero / Food Cart
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Equipado con vaporera, plancha, barra de servicio, vitrina antiestornudos, toldo opcional y ruedas de uso rudo con freno.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Carrito Taquero / Food Cart"
+                data-quote-hint="Ej. 1.60m x 0.75m x 0.90m (plancha + vaporera + vitrina)"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Carrito Taquero / Food Cart</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+
+          <!-- 8. Mamparas y Pasamanos -->
+          <li
+            class="product-card group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg"
+            data-category="Proyectos Especiales"
+          >
+            <div class="relative overflow-hidden bg-slate-200">
+              <img
+                src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=900&q=80"
+                alt="Mamparas, pasamanos y herrería arquitectónica en acero inoxidable pulido"
+                width="900"
+                height="600"
+                loading="lazy"
+                decoding="async"
+                class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105"
+              />
+              <span class="absolute left-3 top-3 rounded-md bg-carbon-900/85 px-2.5 py-1 text-[0.7rem] font-semibold uppercase tracking-wide text-white backdrop-blur-sm">
+                Proyectos Especiales
+              </span>
+              <span class="absolute bottom-3 right-3 rounded bg-white/95 px-2 py-0.5 font-mono text-[0.68rem] font-semibold text-slate-800 shadow-sm">
+                A MEDIDA
+              </span>
+            </div>
+            <div class="flex flex-1 flex-col p-5">
+              <h3 class="font-display text-lg font-bold leading-snug text-slate-900">
+                Mamparas y Pasamanos
+              </h3>
+              <p class="mt-2 flex-1 text-sm leading-relaxed text-slate-600">
+                Acabados sanitarios y arquitectónicos satinados o espejo para hospitales, restaurantes, hoteles y locales comerciales.
+              </p>
+              <button
+                type="button"
+                data-quote-product="Mamparas y Pasamanos"
+                data-quote-hint="Ej. 4.50m lineales de pasamanos / mampara divisoria"
+                class="quote-trigger mt-5 inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-flame-600/20 bg-flame-600/10 px-4 py-2.5 text-sm font-bold text-flame-700 transition hover:bg-flame-600 hover:text-white"
+              >
+                <span>Cotizar similar</span>
+                <span class="visually-hidden">: Mamparas y Pasamanos</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M5 12h14M13 5l7 7-7 7" />
+                </svg>
+              </button>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         4. POR QUÉ ELEGIR FERRO FORTIS (CALIDAD 304 — DARK SECTION)
+         ===================================================================== -->
+    <section id="calidad-304" class="relative bg-carbon-900 py-16 text-slate-100 sm:py-24">
+      <div class="steel-divider absolute inset-x-0 top-0 h-px" aria-hidden="true"></div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-2xl">
+          <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-flame-400">
+            Ingeniería y Manufactura
+          </p>
+          <h2 class="mt-2 font-display text-3xl font-extrabold tracking-tight text-white sm:text-4xl">
+            Por qué elegir Ferro Fortis
+          </h2>
+          <p class="mt-3 text-base text-slate-300">
+            No ensamblamos lámina delgada desechable. Fabricamos equipo industrial diseñado para resistir jornadas continuas, calor extremo y auditorías sanitarias.
+          </p>
+        </div>
+
+        <!-- 4 Technical Value Cards -->
+        <ul role="list" class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Card 1: Acero 304 -->
+          <li class="flex flex-col rounded-2xl border border-slate-800 bg-carbon-850/90 p-6 transition hover:border-slate-700">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-flame-500">
+                <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                  <path d="m9 12 2 2 4-4" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs font-semibold text-steel-400">AISI 304</span>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">
+              Acero Inoxidable 304
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Auténtico acero grado alimenticio austenítico, resistente a la corrosión, humedad, ácidos de alimentos y detergentes industriales. Ideal para cumplimiento sanitario.
+            </p>
+          </li>
+
+          <!-- Card 2: Calibres Industriales -->
+          <li class="flex flex-col rounded-2xl border border-slate-800 bg-carbon-850/90 p-6 transition hover:border-slate-700">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-flame-500">
+                <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+                  <path d="m2 17 10 5 10-5" />
+                  <path d="m2 12 10 5 10-5" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs font-semibold text-steel-400">CAL. 12 / 14 / 16</span>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">
+              Calibres Industriales
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Seleccionamos calibres 12, 14 y 16 según el nivel de uso rudo que demanda tu operación, con refuerzos inferiores y soldadura TIG pulida sin porosidades.
+            </p>
+          </li>
+
+          <!-- Card 3: Diseño Personalizado -->
+          <li class="flex flex-col rounded-2xl border border-slate-800 bg-carbon-850/90 p-6 transition hover:border-slate-700">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-flame-500">
+                <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 7V5a2 2 0 0 1 2-2h2" />
+                  <path d="M17 3h2a2 2 0 0 1 2 2v2" />
+                  <path d="M21 17v2a2 2 0 0 1-2 2h-2" />
+                  <path d="M7 21H5a2 2 0 0 1-2-2v-2" />
+                  <rect width="10" height="10" x="7" y="7" rx="1" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs font-semibold text-steel-400">100% A MEDIDA</span>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">
+              Diseño Personalizado
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Aprovechamiento milimétrico de cada rincón de tu cocina o barra. Adaptamos alturas, salidas de gas, desagües y módulos a tu flujo real de trabajo.
+            </p>
+          </li>
+
+          <!-- Card 4: Cobertura de Envíos -->
+          <li class="flex flex-col rounded-2xl border border-slate-800 bg-carbon-850/90 p-6 transition hover:border-slate-700">
+            <div class="flex items-center justify-between">
+              <span class="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-700 bg-slate-800/80 text-flame-500">
+                <svg class="h-6 w-6" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                  <path d="M15 18H9" />
+                  <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                  <circle cx="17" cy="18" r="2" />
+                  <circle cx="7" cy="18" r="2" />
+                </svg>
+              </span>
+              <span class="font-mono text-xs font-semibold text-steel-400">TODO MÉXICO</span>
+            </div>
+            <h3 class="mt-5 font-display text-lg font-bold text-white">
+              Cobertura de Envíos
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-slate-300">
+              Fabricamos en nuestro taller en Oaxaca e instalamos localmente, además de realizar envíos protegidos con fleteras confiables a cualquier estado de la República.
+            </p>
+          </li>
+        </ul>
+
+        <!-- Technical Spec Strip -->
+        <dl class="mt-10 grid grid-cols-2 gap-4 rounded-2xl border border-slate-800 bg-carbon-950/70 p-6 sm:grid-cols-4">
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-steel-400">Aleación Estándar</dt>
+            <dd class="mt-1 font-mono text-lg font-semibold text-white">Tipo 304 (18/8)</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-steel-400">Soldadura</dt>
+            <dd class="mt-1 font-mono text-lg font-semibold text-white">TIG Argón Pulida</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-steel-400">Acabado Superficial</dt>
+            <dd class="mt-1 font-mono text-lg font-semibold text-white">Sanitario #4</dd>
+          </div>
+          <div>
+            <dt class="text-xs font-medium uppercase tracking-wider text-steel-400">Alcance Logístico</dt>
+            <dd class="mt-1 font-mono text-lg font-semibold text-flame-400">Oaxaca + 32 Estados</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- =====================================================================
+         5. COTIZADOR RÁPIDO CONECTADO A WHATSAPP (LIGHT SECTION)
+         ===================================================================== -->
+    <section id="cotizador" class="bg-slate-50 py-16 text-slate-900 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+          <!-- Left Column: Info + Live WhatsApp Message Preview -->
+          <div class="lg:col-span-5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-[0.16em] text-flame-600">
+              Atención Directa de Taller
+            </p>
+            <h2
+              id="cotizador-heading"
+              tabindex="-1"
+              class="mt-2 font-display text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl"
+            >
+              Cotizador Rápido por WhatsApp
+            </h2>
+            <p class="mt-3 text-base leading-relaxed text-slate-600">
+              Compártenos las medidas y el tipo de equipo que necesitas. Generamos tu solicitud técnica lista para enviarse directamente a nuestro equipo en Oaxaca.
+            </p>
+
+            <!-- 3 Simple Steps -->
+            <ol class="mt-7 space-y-4">
+              <li class="flex items-start gap-3.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-carbon-900 font-mono text-xs font-bold text-white">
+                  1
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Define tu equipo y medidas</p>
+                  <p class="text-sm text-slate-600">Aun si tus medidas son aproximadas, te ayudamos a ajustarlas.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-carbon-900 font-mono text-xs font-bold text-white">
+                  2
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Envía tu resumen a WhatsApp</p>
+                  <p class="text-sm text-slate-600">Recibimos el mensaje estructurado al instante en el 951 614 2751.</p>
+                </div>
+              </li>
+              <li class="flex items-start gap-3.5">
+                <span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-flame-600 font-mono text-xs font-bold text-white">
+                  3
+                </span>
+                <div>
+                  <p class="text-sm font-bold text-slate-900">Recibe presupuesto y tiempo de entrega</p>
+                  <p class="text-sm text-slate-600">Con opciones de calibre 12, 14 o 16 y costo de envío a tu ciudad.</p>
+                </div>
+              </li>
+            </ol>
+
+            <!-- Live WhatsApp Message Preview -->
+            <div class="mt-8 rounded-2xl border border-slate-200 bg-carbon-900 p-5 text-slate-100 shadow-lg">
+              <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-emerald-400" aria-hidden="true"></span>
+                  <span class="text-xs font-semibold uppercase tracking-wider text-slate-300">
+                    Vista previa del mensaje
+                  </span>
+                </div>
+                <span class="font-mono text-[0.7rem] text-steel-400">WhatsApp · 951 614 2751</span>
+              </div>
+              <pre
+                id="whatsapp-preview"
+                class="mt-3 whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-slate-200 sm:text-[0.8125rem]"
+              ></pre>
+            </div>
+          </div>
+
+          <!-- Right Column: Interactive Quote Form -->
+          <div class="lg:col-span-7">
+            <div
+              id="quote-card"
+              class="rounded-2xl border-2 border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 transition-colors sm:p-8"
+            >
+              <!-- Prefilled model banner (shown when clicking "Cotizar similar") -->
+              <div
+                id="prefill-banner"
+                hidden
+                class="mb-6 flex items-center justify-between gap-3 rounded-xl border border-flame-500/30 bg-orange-50 px-4 py-3 text-sm text-slate-900"
+              >
+                <div class="flex items-center gap-2.5">
+                  <svg class="h-5 w-5 shrink-0 text-flame-600" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                    <path d="m9 11 3 3L22 4" />
+                  </svg>
+                  <p>
+                    Modelo seleccionado:
+                    <strong id="prefill-banner-name" class="font-bold text-flame-700"></strong>
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  id="clear-prefill-btn"
+                  class="shrink-0 rounded-md px-2 py-1 text-xs font-semibold text-slate-600 underline hover:text-slate-900"
+                >
+                  Cambiar
+                </button>
+              </div>
+
+              <form
+                id="quote-form"
+                action="https://wa.me/529516142751"
+                method="GET"
+                aria-labelledby="cotizador-heading"
+                novalidate
+                class="space-y-6"
+              >
+                <!-- Field 1: Tipo de mueble/equipo -->
+                <div>
+                  <label for="equipo" class="block text-sm font-bold text-slate-900">
+                    Tipo de mueble o equipo <span class="text-flame-600" aria-hidden="true">*</span>
+                  </label>
+                  <p id="equipo-hint" class="mt-0.5 mb-2 text-xs text-slate-500">
+                    Elige un equipo del catálogo o una categoría general.
+                  </p>
+                  <div class="relative">
+                    <select
+                      id="equipo"
+                      name="equipo"
+                      required
+                      aria-describedby="equipo-hint"
+                      data-error="equipo-error"
+                      class="quote-input appearance-none pr-10"
+                    >
+                      <option value="">Selecciona una opción...</option>
+                      <optgroup label="Cocción">
+                        <option value="Estufa Maestra Industrial">Estufa Maestra Industrial</option>
+                        <option value="Campana de Extracción con Filtros">Campana de Extracción con Filtros</option>
+                        <option value="Estufa Tipo Wok / Lineal">Estufa Tipo Wok / Lineal</option>
+                      </optgroup>
+                      <optgroup label="Mobiliario y Barras">
+                        <option value="Unidad Coctelera / Estación de Bar">Unidad Coctelera / Estación de Bar</option>
+                        <option value="Tarja Industrial Doble con Escurridor">Tarja Industrial Doble con Escurridor</option>
+                        <option value="Mesa de Trabajo y Gabinete">Mesa de Trabajo y Gabinete</option>
+                      </optgroup>
+                      <optgroup label="Unidades Móviles">
+                        <option value="Carrito Taquero / Food Cart">Carrito Taquero / Food Cart</option>
+                      </optgroup>
+                      <optgroup label="Proyectos Especiales">
+                        <option value="Mamparas y Pasamanos">Mamparas y Pasamanos</option>
+                        <option value="Equipamiento Integral de Cocina Industrial">Equipamiento Integral de Cocina Industrial</option>
+                        <option value="Otro mueble a medida en Acero 304">Otro mueble a medida en Acero 304</option>
+                      </optgroup>
+                    </select>
+                    <svg
+                      class="pointer-events-none absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-500"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  </div>
+                  <div id="equipo-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠️</span>
+                    <span>Selecciona el tipo de mueble o equipo que deseas cotizar.</span>
+                  </div>
+                </div>
+
+                <!-- Field 2: Medidas aproximadas -->
+                <div>
+                  <label for="medidas" class="block text-sm font-bold text-slate-900">
+                    Medidas aproximadas <span class="font-normal text-slate-500">(opcional)</span>
+                  </label>
+                  <p id="medidas-hint" class="mt-0.5 mb-2 text-xs text-slate-500">
+                    Formato sugerido: Largo x Fondo x Alto (ej. 1.50m x 0.70m x 0.90m).
+                  </p>
+                  <input
+                    type="text"
+                    id="medidas"
+                    name="medidas"
+                    placeholder="Ej. 1.50m x 0.70m x 0.90m"
+                    aria-describedby="medidas-hint"
+                    enterkeyhint="next"
+                    class="quote-input"
+                  />
+                </div>
+
+                <!-- Field 3: Uso / Negocio (4 exclusive choices -> accessible radio buttons) -->
+                <fieldset>
+                  <legend class="block text-sm font-bold text-slate-900">
+                    Uso / Tipo de negocio <span class="text-flame-600" aria-hidden="true">*</span>
+                  </legend>
+                  <p id="uso-hint" class="mt-0.5 mb-2.5 text-xs text-slate-500">
+                    Nos ayuda a recomendarte el calibre y accesorios adecuados.
+                  </p>
+                  <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                    <label class="usage-radio-label">
+                      <input
+                        type="radio"
+                        name="uso"
+                        value="Restaurante"
+                        checked
+                        required
+                        class="usage-radio-input"
+                      />
+                      <span>Restaurante</span>
+                    </label>
+                    <label class="usage-radio-label">
+                      <input
+                        type="radio"
+                        name="uso"
+                        value="Bar / Cafetería"
+                        required
+                        class="usage-radio-input"
+                      />
+                      <span>Bar / Cafetería</span>
+                    </label>
+                    <label class="usage-radio-label">
+                      <input
+                        type="radio"
+                        name="uso"
+                        value="Food Truck"
+                        required
+                        class="usage-radio-input"
+                      />
+                      <span>Food Truck</span>
+                    </label>
+                    <label class="usage-radio-label">
+                      <input
+                        type="radio"
+                        name="uso"
+                        value="Otro"
+                        required
+                        class="usage-radio-input"
+                      />
+                      <span>Otro</span>
+                    </label>
+                  </div>
+                </fieldset>
+
+                <!-- Field 4: Ciudad de entrega -->
+                <div>
+                  <label for="ciudad" class="block text-sm font-bold text-slate-900">
+                    Ciudad de entrega <span class="text-flame-600" aria-hidden="true">*</span>
+                  </label>
+                  <p id="ciudad-hint" class="mt-0.5 mb-2 text-xs text-slate-500">
+                    Indica ciudad y estado para estimar envío o instalación local en Oaxaca.
+                  </p>
+                  <input
+                    type="text"
+                    id="ciudad"
+                    name="ciudad"
+                    required
+                    autocomplete="address-level2"
+                    placeholder="Ej. Oaxaca de Juárez, Oax. / CDMX / Puebla"
+                    aria-describedby="ciudad-hint"
+                    data-error="ciudad-error"
+                    enterkeyhint="next"
+                    class="quote-input"
+                  />
+                  <div id="ciudad-error" class="error-msg">
+                    <span role="img" aria-label="Error">⚠️</span>
+                    <span>Escribe la ciudad de entrega para calcular tu cotización y envío.</span>
+                  </div>
+                </div>
+
+                <!-- Field 5: Detalles adicionales -->
+                <div>
+                  <label for="detalles" class="block text-sm font-bold text-slate-900">
+                    Detalles adicionales <span class="font-normal text-slate-500">(opcional)</span>
+                  </label>
+                  <p id="detalles-hint" class="mt-0.5 mb-2 text-xs text-slate-500">
+                    Menciona tipo de gas (LP o natural), calibre preferido, ruedas, puertas o fecha deseada.
+                  </p>
+                  <textarea
+                    id="detalles"
+                    name="detalles"
+                    rows="3"
+                    placeholder="Ej. Requiero gas LP, respaldo de 15cm y entrepaño inferior reforzado..."
+                    aria-describedby="detalles-hint"
+                    enterkeyhint="done"
+                    class="quote-input min-h-[104px] resize-y"
+                  ></textarea>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-1">
+                  <button
+                    type="submit"
+                    class="inline-flex min-h-[54px] w-full items-center justify-center gap-2.5 rounded-xl bg-flame-600 px-6 py-3.5 text-base font-bold text-white shadow-lg shadow-flame-600/25 transition hover:bg-flame-500 active:scale-[0.99]"
+                  >
+                    <svg class="h-5 w-5 shrink-0" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                      <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+                    </svg>
+                    <span>Enviar Cotización a WhatsApp</span>
+                  </button>
+
+                  <!-- Confirmation & fallback direct link -->
+                  <div
+                    id="quote-status"
+                    role="status"
+                    hidden
+                    class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-950"
+                  >
+                    <p class="font-semibold">¡Listo! Se abrió tu cotización en WhatsApp.</p>
+                    <p class="mt-1 text-xs text-emerald-800">
+                      Si no se abrió automáticamente, haz clic aquí:
+                      <a
+                        id="quote-fallback-link"
+                        href="https://wa.me/529516142751"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="font-bold underline hover:text-emerald-950"
+                      >
+                        Abrir conversación en WhatsApp
+                      </a>
+                    </p>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =======================================================================
+       6. UBICACIONES Y CONTACTO (FOOTER)
+       ======================================================================= -->
+  <footer id="ubicaciones" class="relative bg-carbon-950 pt-16 pb-12 text-slate-300 sm:pt-20">
+    <div class="steel-divider absolute inset-x-0 top-0 h-px" aria-hidden="true"></div>
+
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <!-- Top Row: Brand & Branches -->
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Brand & Contact -->
+        <div class="lg:col-span-4">
+          <a href="#inicio" class="inline-flex items-center gap-3">
+            <span
+              class="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-700 bg-slate-900 text-flame-500"
+              aria-hidden="true"
+            >
+              <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="square">
+                <path d="M4 5h16M4 12h11M4 5v14M15 12v7" />
+              </svg>
+            </span>
+            <span class="flex flex-col leading-none">
+              <span class="font-display text-xl font-extrabold tracking-wider text-white">
+                FERRO <span class="text-flame-500">FORTIS</span>
+              </span>
+              <span class="mt-0.5 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-steel-400">
+                Acero Inoxidable a Medida
+              </span>
+            </span>
+          </a>
+
+          <p class="mt-4 max-w-sm text-sm leading-relaxed text-slate-400">
+            Taller mexicano especializado en mobiliario y equipamiento industrial en acero inoxidable grado alimenticio 304. Envíos desde Oaxaca a todo México.
+          </p>
+
+          <!-- Phone & WhatsApp -->
+          <div class="mt-6 space-y-2.5">
+            <p class="font-mono text-xs font-semibold uppercase tracking-wider text-steel-400">
+              Teléfono y WhatsApp
+            </p>
+            <div class="flex flex-wrap items-center gap-3">
+              <a
+                href="tel:+529516142751"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/90 px-3.5 py-2 text-sm font-bold text-white transition hover:border-flame-500/60 hover:text-flame-400"
+              >
+                <svg class="h-4 w-4 text-flame-500" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                </svg>
+                <span>951 614 2751</span>
+              </a>
+
+              <a
+                href="https://wa.me/529516142751?text=Hola%20Ferro%20Fortis%2C%20deseo%20informaci%C3%B3n%20sobre%20sus%20equipos%20en%20acero%20inoxidable."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-emerald-600/15 px-3.5 py-2 text-sm font-semibold text-emerald-400 ring-1 ring-emerald-500/30 transition hover:bg-emerald-600 hover:text-white"
+              >
+                <span>Enviar WhatsApp</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Social Media Links -->
+          <div class="mt-6 flex items-center gap-3">
+            <a
+              href="https://facebook.com/ferro.fortis"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Facebook de Ferro Fortis"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
+            >
+              <svg class="h-4 w-4 text-steel-300" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M13.5 22v-8.2h2.77l.42-3.2H13.5V8.56c0-.93.26-1.56 1.59-1.56h1.7V4.14c-.29-.04-1.3-.14-2.47-.14-2.45 0-4.12 1.49-4.12 4.24v2.36H7.43v3.2h2.77V22h3.3Z" />
+              </svg>
+              <span>facebook.com/ferro.fortis</span>
+            </a>
+
+            <a
+              href="https://instagram.com/ferro.fortis"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram de Ferro Fortis"
+              class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3.5 py-2 text-xs font-semibold text-slate-300 transition hover:border-slate-600 hover:text-white"
+            >
+              <svg class="h-4 w-4 text-steel-300" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+              </svg>
+              <span>instagram.com/ferro.fortis</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Two Oaxaca Branch Cards -->
+        <div class="lg:col-span-8">
+          <h2 class="font-display text-xl font-bold text-white">
+            Nuestras Ubicaciones en Oaxaca
+          </h2>
+          <p class="mt-1 text-sm text-slate-400">
+            Visítanos para revisar muestras de acero 304, calibres disponibles y avances de tu proyecto.
+          </p>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <!-- Branch 1: Taller Oaxaca de Juárez -->
+            <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-carbon-900 p-6 transition hover:border-slate-700">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-md bg-flame-600/15 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-flame-400">
+                    Taller Principal
+                  </span>
+                  <svg class="h-5 w-5 text-steel-400" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">
+                  Taller Oaxaca de Juárez
+                </h3>
+                <address class="mt-2 not-italic text-sm leading-relaxed text-slate-300">
+                  Av. Símbolos Patrios #8, Km 4,<br />
+                  Col. La Experimental, C.P. 71235,<br />
+                  Oaxaca de Juárez, Oax.
+                </address>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Av.+S%C3%ADmbolos+Patrios+8+Km+4+Col.+La+Experimental+71235+Oaxaca"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-flame-400 transition hover:text-flame-300"
+              >
+                <span>Ver ubicación en Google Maps</span>
+                <span class="visually-hidden">: Taller Oaxaca de Juárez</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </article>
+
+            <!-- Branch 2: Sucursal Tlacolula de Matamoros -->
+            <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-carbon-900 p-6 transition hover:border-slate-700">
+              <div>
+                <div class="flex items-center justify-between gap-2">
+                  <span class="rounded-md bg-slate-800 px-2.5 py-1 font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-steel-300">
+                    Sucursal Valles Centrales
+                  </span>
+                  <svg class="h-5 w-5 text-steel-400" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                </div>
+                <h3 class="mt-4 font-display text-lg font-bold text-white">
+                  Sucursal Tlacolula de Matamoros
+                </h3>
+                <address class="mt-2 not-italic text-sm leading-relaxed text-slate-300">
+                  Calle Mártires de Tacubaya #4,<br />
+                  Col. Quinta, C.P. 70400,<br />
+                  Tlacolula de Matamoros, Oax.
+                </address>
+              </div>
+              <a
+                href="https://www.google.com/maps/search/?api=1&query=Calle+M%C3%A1rtires+de+Tacubaya+4+Col.+Quinta+70400+Tlacolula+de+Matamoros+Oaxaca"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mt-5 inline-flex min-h-[44px] items-center gap-1.5 text-sm font-semibold text-flame-400 transition hover:text-flame-300"
+              >
+                <span>Ver ubicación en Google Maps</span>
+                <span class="visually-hidden">: Sucursal Tlacolula de Matamoros</span>
+                <svg class="h-4 w-4" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M7 17 17 7M7 7h10v10" />
+                </svg>
+              </a>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom Copyright Bar -->
+      <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800/80 pt-6 text-xs text-slate-500 sm:flex-row">
+        <p>&copy; <span id="current-year">2026</span> Ferro Fortis · Acero Inoxidable a Medida. Todos los derechos reservados.</p>
+        <p class="font-mono text-[0.7rem] text-slate-500">
+          Oaxaca, México · Envíos Nacionales
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =======================================================================
+       BOTÓN FLOTANTE DE WHATSAPP
+       ======================================================================= -->
+  <a
+    href="https://wa.me/529516142751?text=Hola%20Ferro%20Fortis%2C%20me%20gustar%C3%ADa%20cotizar%20un%20proyecto%20en%20acero%20inoxidable."
+    target="_blank"
+    rel="noopener noreferrer"
+    aria-label="Cotizar por WhatsApp con Ferro Fortis al 951 614 2751"
+    class="group fixed bottom-5 right-5 z-40 inline-flex min-h-[56px] min-w-[56px] items-center gap-2.5 rounded-full bg-emerald-600 px-4 text-white shadow-xl shadow-black/40 ring-2 ring-white/15 transition hover:scale-[1.03] hover:bg-emerald-500 sm:px-5"
+  >
+    <span class="relative flex h-6 w-6 items-center justify-center" aria-hidden="true">
+      <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-300 opacity-35 motion-reduce:hidden"></span>
+      <svg class="relative h-6 w-6" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M20.52 3.48A11.82 11.82 0 0 0 12.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 0 0 5.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.47-8.42ZM12.07 21.8h-.01a9.87 9.87 0 0 1-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.84 9.84 0 0 1-1.52-5.26c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.12 1.03 6.99 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.89 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.08-.79.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.21 5.08 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35Z"/>
+      </svg>
+    </span>
+    <span class="hidden text-sm font-bold sm:inline">WhatsApp</span>
+  </a>
+
+  <!-- =======================================================================
+       VANILLA JAVASCRIPT (CLEAN, MODULAR, ACCESSIBLE)
+       ======================================================================= -->
+  <script type="module">
+    const WHATSAPP_NUMBER = '529516142751';
+    const announcer = document.getElementById('sr-announcer');
+    let announceTimer;
+
+    function announce(message, delayMs = 80) {
+      if (!announcer) return;
+      clearTimeout(announceTimer);
+      announcer.textContent = '';
+      announceTimer = setTimeout(() => {
+        announcer.textContent = message;
+      }, delayMs);
+    }
+
+    // Feature-detect native Popover API and conditionally load polyfill only when missing
+    if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+      import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js').catch(() => {});
+    }
+
+    // Keep footer year current
+    const yearEl = document.getElementById('current-year');
+    if (yearEl) {
+      yearEl.textContent = String(new Date().getFullYear());
+    }
+
+    /* -----------------------------------------------------------------------
+       1. Responsive Sticky Navbar (Adaptive Inline vs Native Popover)
+       ----------------------------------------------------------------------- */
+    const header = document.getElementById('site-header');
+    const headerInner = header?.querySelector('.header-inner');
+    const siteMenu = document.getElementById('site-menu');
+    let lastHeaderWidth = 0;
+
+    function syncHeaderLayout() {
+      if (!header || !headerInner || !siteMenu) return;
+
+      const currentWidth = header.clientWidth;
+      const isCurrentlyWide = header.classList.contains('is-wide');
+
+      // While collapsed, only re-measure when the header grows to prevent layout thrash
+      if (!isCurrentlyWide && currentWidth <= lastHeaderWidth && lastHeaderWidth > 0) {
+        return;
+      }
+      lastHeaderWidth = currentWidth;
+
+      const wasPopoverOpen =
+        !isCurrentlyWide &&
+        typeof siteMenu.matches === 'function' &&
+        (() => {
+          try {
+            return siteMenu.matches(':popover-open');
+          } catch {
+            return siteMenu.classList.contains(':popover-open');
+          }
+        })();
+
+      header.classList.add('is-measuring');
+      header.classList.add('is-wide');
+      siteMenu.removeAttribute('popover');
+
+      const fitsInline = headerInner.scrollWidth <= headerInner.clientWidth + 1;
+
+      if (!fitsInline) {
+        header.classList.remove('is-wide');
+        siteMenu.setAttribute('popover', 'auto');
+        if (wasPopoverOpen && typeof siteMenu.showPopover === 'function') {
+          try {
+            siteMenu.showPopover();
+          } catch {
+            // Ignore if polyfill is still initializing
+          }
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    }
+
+    if (header && siteMenu) {
+      syncHeaderLayout();
+
+      if ('ResizeObserver' in window) {
+        const ro = new ResizeObserver(() => syncHeaderLayout());
+        ro.observe(header);
+        ro.observe(siteMenu);
+      } else {
+        window.addEventListener('resize', syncHeaderLayout);
+      }
+
+      // Close mobile popover when clicking any in-page navigation link
+      siteMenu.addEventListener('click', (event) => {
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || header.classList.contains('is-wide')) return;
+        if (typeof siteMenu.hidePopover === 'function') {
+          try {
+            siteMenu.hidePopover();
+          } catch {
+            // Popover already closed
+          }
+        }
+      });
+    }
+
+    // Active section scrollspy for navbar links (aria-current="location")
+    const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
+    const trackedSections = navLinks
+      .map((link) => document.querySelector(link.getAttribute('href')))
+      .filter(Boolean);
+
+    if ('IntersectionObserver' in window && trackedSections.length) {
+      const sectionObserver = new IntersectionObserver(
+        (entries) => {
+          const visible = entries
+            .filter((entry) => entry.isIntersecting)
+            .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+
+          if (!visible) return;
+          const activeHref = `#${visible.target.id}`;
+          navLinks.forEach((link) => {
+            if (link.getAttribute('href') === activeHref) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+        },
+        {
+          rootMargin: '-25% 0px -55% 0px',
+          threshold: [0.1, 0.35, 0.6],
+        }
+      );
+
+      trackedSections.forEach((sec) => sectionObserver.observe(sec));
+    }
+
+    /* -----------------------------------------------------------------------
+       2. Interactive Catalog Filtering
+       ----------------------------------------------------------------------- */
+    const filterButtons = [...document.querySelectorAll('.filter-btn')];
+    const productCards = [...document.querySelectorAll('.product-card')];
+    const catalogCountEl = document.getElementById('catalog-count');
+
+    const ACTIVE_FILTER_CLASSES = ['bg-carbon-900', 'text-white', 'shadow-sm', 'hover:bg-slate-800'];
+    const INACTIVE_FILTER_CLASSES = [
+      'border',
+      'border-slate-300',
+      'bg-white',
+      'text-slate-700',
+      'hover:border-slate-400',
+      'hover:bg-slate-100',
+    ];
+
+    function applyCategoryFilter(category) {
+      let visibleCount = 0;
+
+      productCards.forEach((card) => {
+        const matches = category === 'Todos' || card.dataset.category === category;
+        card.hidden = !matches;
+        if (matches) visibleCount += 1;
+      });
+
+      filterButtons.forEach((btn) => {
+        const isSelected = btn.dataset.filter === category;
+        btn.setAttribute('aria-pressed', String(isSelected));
+        const badge = btn.querySelector('span:last-child');
+
+        if (isSelected) {
+          btn.classList.remove(...INACTIVE_FILTER_CLASSES);
+          btn.classList.add(...ACTIVE_FILTER_CLASSES);
+          if (badge) {
+            badge.classList.remove('bg-slate-100', 'text-slate-600');
+            badge.classList.add('bg-white/15', 'text-white');
+          }
+        } else {
+          btn.classList.remove(...ACTIVE_FILTER_CLASSES);
+          btn.classList.add(...INACTIVE_FILTER_CLASSES);
+          if (badge) {
+            badge.classList.remove('bg-white/15', 'text-white');
+            badge.classList.add('bg-slate-100', 'text-slate-600');
+          }
+        }
+      });
+
+      if (catalogCountEl) {
+        catalogCountEl.textContent = `Mostrando ${visibleCount} de ${productCards.length} equipos`;
+      }
+
+      announce(`Filtro ${category}: mostrando ${visibleCount} equipos.`);
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => applyCategoryFilter(btn.dataset.filter));
+    });
+
+    /* -----------------------------------------------------------------------
+       3. Scroll-Completion Helper & "Cotizar similar" Prefill Flow
+       ----------------------------------------------------------------------- */
+    function scrollIntoViewAsync(element, options, scroller = window) {
+      const result = element.scrollIntoView(options);
+      if (result instanceof Promise) {
+        return result;
+      }
+
+      return new Promise((resolve) => {
+        let timeoutId;
+        const finish = () => {
+          clearTimeout(timeoutId);
+          scroller.removeEventListener('scrollend', finish);
+          scroller.removeEventListener('scroll', onScroll);
+          resolve();
+        };
+        const onScroll = () => {
+          clearTimeout(timeoutId);
+          timeoutId = setTimeout(finish, 120);
+        };
+        scroller.addEventListener('scrollend', finish, { once: true });
+        scroller.addEventListener('scroll', onScroll, { passive: true });
+        timeoutId = setTimeout(finish, 120);
+      });
+    }
+
+    const quoteSection = document.getElementById('cotizador');
+    const quoteCard = document.getElementById('quote-card');
+    const equipoSelect = document.getElementById('equipo');
+    const medidasInput = document.getElementById('medidas');
+    const ciudadInput = document.getElementById('ciudad');
+    const detallesInput = document.getElementById('detalles');
+    const prefillBanner = document.getElementById('prefill-banner');
+    const prefillBannerName = document.getElementById('prefill-banner-name');
+    const clearPrefillBtn = document.getElementById('clear-prefill-btn');
+
+    const quoteForm = document.getElementById('quote-form');
+    const previewEl = document.getElementById('whatsapp-preview');
+    const statusBox = document.getElementById('quote-status');
+    const fallbackLink = document.getElementById('quote-fallback-link');
+
+    function buildWhatsAppMessage() {
+      const equipo = equipoSelect?.value.trim() || 'Por definir';
+      const medidas = medidasInput?.value.trim() || 'Por definir / asesoría de medidas';
+      const usoChecked = quoteForm?.querySelector('input[name="uso"]:checked');
+      const uso = usoChecked ? usoChecked.value : 'Restaurante';
+      const ciudad = ciudadInput?.value.trim() || 'Oaxaca';
+      const detalles = detallesInput?.value.trim();
+
+      const lines = [
+        'Hola *Ferro Fortis*, solicito una cotización en acero inoxidable grado 304:',
+        '',
+        `• *Equipo / Mueble:* ${equipo}`,
+        `• *Medidas aproximadas:* ${medidas}`,
+        `• *Uso / Negocio:* ${uso}`,
+        `• *Ciudad de entrega:* ${ciudad}`,
+      ];
+
+      if (detalles) {
+        lines.push(`• *Detalles adicionales:* ${detalles}`);
+      }
+
+      lines.push('', 'Quedo atento a su propuesta y tiempo de fabricación. ¡Gracias!');
+      return lines.join('\n');
+    }
+
+    function buildWhatsAppUrl() {
+      const message = buildWhatsAppMessage();
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+    }
+
+    function updateWhatsAppPreview() {
+      if (!previewEl) return;
+      previewEl.textContent = buildWhatsAppMessage().replace(/\*/g, '');
+    }
+
+    let currentScrollId = 0;
+
+    async function handleQuoteSimilar(productName, suggestedMeasures) {
+      if (!equipoSelect || !quoteSection) return;
+
+      // Select matching option
+      equipoSelect.value = productName;
+      equipoSelect.dispatchEvent(new Event('input', { bubbles: true }));
+
+      if (medidasInput && suggestedMeasures) {
+        medidasInput.placeholder = suggestedMeasures;
+      }
+
+      if (prefillBanner && prefillBannerName) {
+        prefillBannerName.textContent = productName;
+        prefillBanner.hidden = false;
+      }
+
+      updateWhatsAppPreview();
+
+      const scrollId = ++currentScrollId;
+      quoteCard?.classList.remove('quote-highlight');
+
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      await scrollIntoViewAsync(quoteSection, {
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+
+      // Abort follow-up highlight/focus if superseded by another click
+      if (scrollId !== currentScrollId) return;
+
+      if (quoteCard) {
+        // Trigger visual flash after scroll completes
+        void quoteCard.offsetWidth;
+        quoteCard.classList.add('quote-highlight');
+      }
+
+      medidasInput?.focus({ preventScroll: true });
+      announce(`Formulario prellenado con ${productName}. Ingresa tus medidas aproximadas.`);
+    }
+
+    document.querySelectorAll('.quote-trigger').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        handleQuoteSimilar(btn.dataset.quoteProduct, btn.dataset.quoteHint);
+      });
+    });
+
+    clearPrefillBtn?.addEventListener('click', () => {
+      if (prefillBanner) prefillBanner.hidden = true;
+      equipoSelect?.focus();
+    });
+
+    /* -----------------------------------------------------------------------
+       4. Accessible Form Validation (:user-invalid + ARIA sync + fallback)
+       ----------------------------------------------------------------------- */
+    const supportsUserInvalid = CSS.supports('selector(:user-invalid)');
+    const dirtyState = new WeakMap();
+    const flaggedFields = new WeakSet();
+
+    function linkErrorDescription(el, shown) {
+      const errorId = el.dataset?.error;
+      if (!errorId) return;
+      const ids = (el.getAttribute('aria-describedby') || '')
+        .split(/\s+/)
+        .filter((id) => id && id !== errorId);
+      if (shown) ids.push(errorId);
+      if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+      else el.removeAttribute('aria-describedby');
+    }
+
+    function syncFieldAria(el, announceIfError = false) {
+      if (!el || !el.matches?.('input, select, textarea')) return;
+
+      // Clear manual submit-triggered fallback class immediately once valid
+      if (el.validity?.valid) {
+        el.classList.remove('user-invalid-fallback');
+      }
+
+      const isInvalid =
+        (supportsUserInvalid && el.matches(':user-invalid')) ||
+        el.classList.contains('user-invalid-fallback');
+
+      if (isInvalid) {
+        el.setAttribute('aria-invalid', 'true');
+        linkErrorDescription(el, true);
+        flaggedFields.add(el);
+        if (announceIfError && el.dataset?.error) {
+          const errNode = document.getElementById(el.dataset.error);
+          if (errNode) announce(errNode.textContent.trim(), 300);
+        }
+      } else if (flaggedFields.has(el) || el.getAttribute('aria-invalid') !== 'true') {
+        el.setAttribute('aria-invalid', 'false');
+        linkErrorDescription(el, false);
+        flaggedFields.delete(el);
+      }
+    }
+
+    if (quoteForm) {
+      const trackedControls = quoteForm.querySelectorAll('input[data-error], select[data-error], textarea[data-error]');
+      trackedControls.forEach((el) => el.setAttribute('aria-invalid', 'false'));
+
+      const updateFallbackValidity = (el) => {
+        if (supportsUserInvalid || !el.checkValidity) return;
+        const valid = el.validity.valid;
+        el.classList.toggle('user-invalid-fallback', !valid);
+        el.classList.toggle('user-valid-fallback', valid);
+      };
+
+      quoteForm.addEventListener(
+        'blur',
+        (event) => {
+          const el = event.target;
+          if (!el.matches?.('input, select, textarea')) return;
+          if (!supportsUserInvalid) {
+            const state = dirtyState.get(el) || { interacted: false, blurred: false };
+            state.blurred = true;
+            dirtyState.set(el, state);
+            if (state.interacted) updateFallbackValidity(el);
+          }
+          syncFieldAria(el, true);
+        },
+        true
+      );
+
+      quoteForm.addEventListener('input', (event) => {
+        const el = event.target;
+        if (!el.matches?.('input, select, textarea')) return;
+        if (!supportsUserInvalid) {
+          const state = dirtyState.get(el) || { interacted: false, blurred: false };
+          state.interacted = true;
+          dirtyState.set(el, state);
+          if (state.blurred) updateFallbackValidity(el);
+        }
+        syncFieldAria(el, false);
+        updateWhatsAppPreview();
+      });
+
+      quoteForm.addEventListener('change', (event) => {
+        const el = event.target;
+        if (el === equipoSelect && prefillBanner && prefillBannerName) {
+          if (equipoSelect.value) {
+            prefillBannerName.textContent = equipoSelect.value;
+            prefillBanner.hidden = false;
+          } else {
+            prefillBanner.hidden = true;
+          }
+        }
+        if (!supportsUserInvalid && el.matches?.('input, select, textarea')) {
+          const state = dirtyState.get(el) || { interacted: false, blurred: false };
+          state.interacted = true;
+          dirtyState.set(el, state);
+          updateFallbackValidity(el);
+        }
+        syncFieldAria(el, true);
+        updateWhatsAppPreview();
+      });
+
+      updateWhatsAppPreview();
+
+      quoteForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+
+        const requiredFields = [...quoteForm.querySelectorAll('[required]')];
+        let firstInvalid = null;
+
+        requiredFields.forEach((field) => {
+          if (!field.checkValidity()) {
+            if (!firstInvalid) firstInvalid = field;
+            dirtyState.set(field, { interacted: true, blurred: true });
+            field.classList.add('user-invalid-fallback');
+            field.classList.remove('user-valid-fallback');
+            syncFieldAria(field, false);
+          }
+        });
+
+        if (firstInvalid) {
+          firstInvalid.focus();
+          const errId = firstInvalid.dataset?.error;
+          const errText = errId ? document.getElementById(errId)?.textContent.trim() : 'Revisa los campos obligatorios.';
+          announce(errText || 'Revisa los campos obligatorios.');
+          return;
+        }
+
+        trackedControls.forEach((field) => {
+          field.classList.remove('user-invalid-fallback');
+          syncFieldAria(field, false);
+        });
+
+        const waUrl = buildWhatsAppUrl();
+        if (fallbackLink) fallbackLink.href = waUrl;
+        if (statusBox) statusBox.hidden = false;
+
+        announce('Cotización generada. Abriendo conversación en WhatsApp.');
+        window.open(waUrl, '_blank', 'noopener,noreferrer');
+      });
+    }
+  </script>
+</body>
+</html>
